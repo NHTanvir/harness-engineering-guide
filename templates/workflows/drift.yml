@@ -1,0 +1,22 @@
+name: harness-drift
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Drift report (report only, never fails the job)
+        run: npx --yes harness-engineering-guide drift --days 30 --format markdown >> "$GITHUB_STEP_SUMMARY" || true
