@@ -1,0 +1,28 @@
+{
+  "name": "harness-engineering-guide",
+  "version": "0.1.0",
+  "description": "harness-engineering-guide is a TypeScript CLI and English guide that sets up a repo for reliable AI coding agents.",
+  "type": "module",
+  "license": "MIT",
+  "author": "NHTanvir",
+  "repository": { "type": "git", "url": "git+https://github.com/NHTanvir/harness-engineering-guide.git" },
+  "keywords": ["harness-engineering", "agents-md", "ai-agents", "claude-code", "codex-cli", "docs-as-code", "linter"],
+  "engines": { "node": ">=22.18" },
+  "bin": {
+    "harness-guide": "dist/cli.js",
+    "harness-engineering-guide": "dist/cli.js"
+  },
+  "files": ["dist", "templates", "guide"],
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/cli.js --banner:js=\"#!/usr/bin/env node\"",
+    "self-check": "node src/cli.ts check",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
+  }
+}
